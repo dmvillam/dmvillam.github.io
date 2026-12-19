@@ -1,0 +1,14 @@
+etiqueta: 01 // TRAYECTORIA ACADÉMICA
+titulo: Mis formaciones
+descripcion: Formación universitaria en ingeniería y especialización continua en desarrollo web e inteligencia artificial.
+items:
+  - etiqueta: TÍTULO UNIVERSITARIO
+    titulo: Ingeniería Eléctrica mención Electrónica, Computación y Control
+    institucion: Universidad Central de Venezuela
+    descripcion: Sólida base en sistemas digitales, arquitectura de computadores, lógica de control y fundamentos de ingeniería aplicados al software.
+    acento: tertiary
+  - etiqueta: ESPECIALIZACIÓN TÉCNICA
+    titulo: Cursos múltiples de Desarrollo Web e Inteligencia Artificial
+    institucion: PHP · Laravel · MySQL · JS · IA
+    descripcion: Formación práctica en PHP, HTML, CSS, JavaScript, MySQL, jQuery, Laravel y desarrollo de soluciones con Inteligencia Artificial.
+    acento: tertiary

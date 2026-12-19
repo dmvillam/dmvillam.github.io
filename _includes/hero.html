@@ -1,0 +1,84 @@
+{% assign perfil = site.data.perfil %}
+      <!-- 1. QUIÉN SOY (Light Hero) -->
+      <section id="quien-soy" class="bg-light-surface py-section-mobile lg:py-section-desktop">
+        <div class="max-w-[1200px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Left: Bio & Stack -->
+          <div class="lg:col-span-7 flex flex-col items-start gap-gutter-lg">
+            <!-- COMPONENT: chip-with-icon -->
+            <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" data-reveal="right" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-mono-sm">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">bolt</span>
+              <span data-design-text-token="mono-sm">{{ perfil.badge }}</span>
+            </span>
+
+            <div class="flex flex-col gap-gutter-md" data-reveal="up" data-reveal-delay="100">
+              <!-- COMPONENT: typography-display -->
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">{{ perfil.titulo }}</h1>
+
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+                {{ perfil.intro_html }}
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md" data-reveal="up" data-reveal-delay="220">
+              <a href="{{ perfil.cta_primario.href }}" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span data-design-text-token="label-lg">{{ perfil.cta_primario.label }}</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">{{ perfil.cta_primario.icono }}</span>
+              </a>
+
+              <a href="{{ perfil.cta_github.href }}" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">{{ perfil.cta_github.icono }}</span>
+                <span data-design-text-token="label-lg">{{ perfil.cta_github.label }}</span>
+              </a>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm pt-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm" data-reveal="up" data-reveal-delay="320">{{ perfil.stack_label }}</span>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                {% for chip in perfil.stack %}
+                {% assign chip_offset = forloop.index0 | times: 80 %}
+                {% assign chip_delay = 400 | plus: chip_offset %}
+                {% if chip.variante == 'vivid' %}
+                <span data-component-id="chip-action-vivid" data-component-type="chip" data-component-variant="action" data-reveal="up" data-reveal-delay="{{ chip_delay }}" class="inline-flex items-center px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">
+                {% else %}
+                <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-reveal="up" data-reveal-delay="{{ chip_delay }}" class="inline-flex items-center px-3 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-sm">
+                {% endif %}
+                  <span data-design-text-token="mono-sm">{{ chip.label }}</span>
+                </span>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Social-Style Profile Header + Dark Technical Spec Card -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg" data-reveal="right" data-reveal-delay="180">
+              <!-- Social Profile Header -->
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-20 h-20 rounded-full overflow-hidden shrink-0 border-2 border-light-primary/30 bg-light-surface-container-low">
+                  <img src="{{ perfil.tarjeta.foto | relative_url }}" alt="{{ perfil.tarjeta.foto_alt }}" class="w-full h-full object-cover object-top">
+                </div>
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <span class="font-title text-title-md text-light-on-surface text-balance" data-design-text-token="title-md">{{ site.data.sitio.nombre }}</span>
+                  <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">{{ perfil.tarjeta.alias }}</span>
+                </div>
+              </div>
+
+              <!-- Dark Technical Spec Box -->
+              <div class="bg-dark-surface-container text-dark-on-surface rounded p-gutter-md flex flex-col gap-gutter-sm border border-dark-outline-variant">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-dark-secondary" data-design-text-token="mono-sm">{{ perfil.tarjeta.spec.archivo }}</span>
+                  <span class="font-mono text-mono-sm text-dark-primary" data-design-text-token="mono-sm">{{ perfil.tarjeta.spec.estado }}</span>
+                </div>
+                <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-dark-outline-variant">
+                  {% for campo in perfil.tarjeta.spec.campos %}
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">{{ campo.label }}</span>
+                    <span class="font-label text-label-lg text-dark-on-surface tabular-nums" data-design-text-token="label-lg">{{ campo.valor }}</span>
+                  </div>
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>

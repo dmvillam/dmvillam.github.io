@@ -1,0 +1,13 @@
+items:
+  - label: Quién soy
+    href: "#quien-soy"
+  - label: Mis formaciones
+    href: "#formaciones"
+  - label: Mis proyectos
+    href: "#proyectos"
+  - label: Contáctame
+    href: "#contacto"
+
+cta:
+  label: Contactar
+  href: "#contacto"

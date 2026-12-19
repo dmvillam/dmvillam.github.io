@@ -1,0 +1,25 @@
+etiqueta: 03 // CONECTAR
+titulo: Contáctame
+descripcion: ¿Buscas reforzar tu equipo backend o necesitas desarrollar un sistema a medida? Escríbeme mediante el formulario o conecta por mis redes.
+
+redes:
+  - nombre: GitHub
+    visible: github.com/dmvillam
+    url: "https://github.com/dmvillam"
+  - nombre: LinkedIn
+    visible: linkedin.com/in/diego-malavé
+    url: "https://www.linkedin.com/in/diego-malav%C3%A9-1b409b130/"
+
+formulario:
+  nombre_label: Nombre
+  nombre_placeholder: Tu nombre o empresa
+  correo_label: Correo electrónico
+  correo_placeholder: tu@correo.com
+  mensaje_label: Mensaje
+  mensaje_placeholder: Cuéntame brevemente sobre el proyecto, el puesto o el reto técnico...
+  boton: Enviar mensaje
+  aviso: Mensaje listo para enviar (conecta tu endpoint).
+
+footer:
+  copyright: © 2026 Diego Malavé · Desarrollador Backend
+  dominio: dmvillam.github.io

@@ -1,0 +1,93 @@
+{% assign proyectos = site.data.proyectos %}
+{% assign destacado = proyectos.destacado %}
+      <!-- 3. MIS PROYECTOS (Light Grid + Dark Featured Card) -->
+      <section id="proyectos" class="bg-light-surface py-section-mobile lg:py-section-desktop">
+        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg" data-reveal="up">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">{{ proyectos.etiqueta }}</span>
+              <h2 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">{{ proyectos.titulo }}</h2>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-md text-pretty" data-design-text-token="body-md">
+              {{ proyectos.descripcion }}
+            </p>
+          </div>
+
+          <!-- Featured Project (Dark-governed showcase block) -->
+          <article data-component-id="card-action-dark" data-component-type="card" data-component-variant="action" data-reveal="up" data-reveal-delay="80" class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg lg:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-dark-secondary" data-design-text-token="mono-sm">{{ destacado.etiqueta }}</span>
+                <h3 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">{{ destacado.titulo }}</h3>
+                <p class="font-label text-label-lg text-dark-primary" data-design-text-token="label-lg">{{ destacado.rol }}</p>
+              </header>
+              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                {{ destacado.descripcion }}
+              </p>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                {% for chip in destacado.stack %}
+                {% if forloop.first %}
+                <span data-component-id="chip-action-dark" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1.5 rounded-full bg-dark-secondary-container text-dark-on-secondary-container font-mono text-mono-sm">
+                {% else %}
+                <span data-component-id="chip-action-dark" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1.5 rounded-full bg-dark-surface-variant text-dark-on-surface font-mono text-mono-sm">
+                {% endif %}
+                  <span data-design-text-token="mono-sm">{{ chip }}</span>
+                </span>
+                {% endfor %}
+              </div>
+              <footer class="flex flex-wrap items-center gap-gutter-lg pt-gutter-sm">
+                <a href="{{ destacado.enlace.href }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-dark-primary hover:underline">
+                  <span data-design-text-token="label-lg">{{ destacado.enlace.label }}</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+                </a>
+              </footer>
+            </div>
+
+            <div class="lg:col-span-5 bg-dark-surface border border-dark-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-dark-outline-variant pb-gutter-sm">
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">{{ destacado.arquitectura.etiqueta }}</span>
+                <span class="font-mono text-mono-sm text-dark-secondary" data-design-text-token="mono-sm">{{ destacado.arquitectura.metodologia }}</span>
+              </div>
+              <div class="grid grid-cols-2 gap-gutter-md">
+                {% for bloque in destacado.arquitectura.bloques %}
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-title text-title-md text-dark-{{ bloque.acento }}" data-design-text-token="title-md">{{ bloque.titulo }}</span>
+                  <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">{{ bloque.detalle }}</span>
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+          </article>
+
+          <!-- Secondary Projects Grid (Light Surface, 3 columns matching 3 items) -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            {% for proyecto in proyectos.secundarios %}
+            {% assign delay = forloop.index0 | times: 150 %}
+            <!-- Proyecto {{ forloop.index | plus: 1 }} -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-reveal="up" data-reveal-delay="{{ delay }}" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-light-{{ proyecto.acento }}" data-design-text-token="mono-sm">{{ proyecto.etiqueta }}</span>
+                  <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">{{ proyecto.titulo }}</h3>
+                  <p class="font-label text-label-lg text-light-primary" data-design-text-token="label-lg">{{ proyecto.rol }}</p>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  {{ proyecto.descripcion }}
+                </p>
+                <div class="flex flex-wrap gap-gutter-sm">
+                  {% for chip in proyecto.stack %}
+                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-mono-sm" data-design-text-token="mono-sm">{{ chip }}</span>
+                  {% endfor %}
+                </div>
+              </div>
+              <footer class="flex items-center gap-gutter-md pt-gutter-sm border-t border-light-surface-container-highest">
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+                  <span data-design-text-token="label-lg">{{ proyecto.estado }}</span>
+                </span>
+              </footer>
+            </article>
+            {% endfor %}
+          </div>
+        </div>
+      </section>

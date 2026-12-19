@@ -1,0 +1,62 @@
+etiqueta: 02 // SISTEMAS Y APIS
+titulo: Mis proyectos
+descripcion: Sistemas de gestión empresarial, plataformas industriales y herramientas de productividad desarrolladas en producción.
+
+destacado:
+  etiqueta: PROYECTO DESTACADO · DESARROLLO ASISTIDO POR IA
+  titulo: Sistema de Gestión de Datos Empresariales con IA
+  rol: "Rol: Arquitecto y Desarrollador (Flujo asistido por agentes de IA)"
+  descripcion: Sistema integral para la gestión de datos de empresas, desarrollado con agentes de inteligencia artificial para automatizar procesos, consultas y toma de decisiones.
+  stack:
+    - PHP / Laravel
+    - MySQL
+    - React / Next.js
+  enlace:
+    label: Ver en GitHub
+    href: "https://github.com/dmvillam"
+  arquitectura:
+    etiqueta: ARQUITECTURA
+    metodologia: Spec-Driven / AI-Assisted
+    bloques:
+      - titulo: Laravel + MySQL
+        detalle: Núcleo de datos y API
+        acento: primary
+      - titulo: Next.js
+        detalle: Panel de gestión
+        acento: secondary
+
+secundarios:
+  - etiqueta: INDUSTRIA · GMAO
+    titulo: Sistema de Gestión de Fábricas
+    rol: "Rol: Desarrollador backend"
+    descripcion: Gestión de mantenimiento asistido por ordenador, control de almacén y módulo de prevención de riesgos laborales.
+    stack:
+      - PHP/Laravel
+      - MySQL
+      - VueJS/NuxtJS
+      - API REST
+    estado: Proyecto privado (Cliente)
+    acento: secondary
+
+  - etiqueta: ERP · OPERACIONES
+    titulo: Sistema de Gestión de Empresa
+    rol: "Rol: Desarrollador general"
+    descripcion: Plataforma empresarial con flujos completos de cotizaciones, despacho, presupuestos y gestión de personal.
+    stack:
+      - PHP vanilla
+      - Laravel
+      - jQuery · MySQL
+      - Apache
+    estado: Proyecto privado (Cliente)
+    acento: tertiary
+
+  - etiqueta: DATOS · RENDIMIENTO SQL
+    titulo: Optimización de Portal de Datos y Reportes Electorales
+    rol: "Rol: Desarrollador general"
+    descripcion: Optimización de consultas SQL sobre grandes volúmenes de datos relacionales para acelerar búsquedas de votantes, desarrollo de filtros dinámicos de resultados electorales por distrito/año/cargo, importación automatizada de datos y corrección de reportes PDF ordenados por ruta domiciliaria.
+    stack:
+      - Laravel 3
+      - MySQL
+      - jQuery
+    estado: Proyecto privado (Cliente)
+    acento: primary

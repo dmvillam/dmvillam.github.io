@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'es' }}" class="scroll-smooth">
+<head>
+{% include head.html %}
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    {% include header.html %}
+
+    <main class="flex-1">
+{{ content }}
+    </main>
+  </div>
+
+  {% include scripts.html %}
+</body>
+</html>

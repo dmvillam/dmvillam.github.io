@@ -1,0 +1,19 @@
+    <!-- Sticky Top Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="#quien-soy" class="flex items-center gap-gutter-sm">
+          <span class="w-3 h-3 rounded-full bg-light-primary inline-block" aria-hidden="true"></span>
+          <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">{{ site.data.sitio.dominio }}</span>
+        </a>
+
+        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-gutter-xl">
+          {% for item in site.data.navegacion.items %}
+          <a href="{{ item.href }}" class="font-label text-label-lg hover:text-light-primary transition-colors duration-state-change ease-state-change {% if forloop.first %}text-light-on-surface{% else %}text-light-on-surface-variant{% endif %}" data-design-text-token="label-lg">{{ item.label }}</a>
+          {% endfor %}
+        </nav>
+
+        <a href="{{ site.data.navegacion.cta.href }}" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span data-design-text-token="label-lg">{{ site.data.navegacion.cta.label }}</span>
+        </a>
+      </div>
+    </header>

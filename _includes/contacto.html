@@ -1,0 +1,71 @@
+{% assign contacto = site.data.contacto %}
+{% assign formulario = contacto.formulario %}
+      <!-- 4. CONTÁCTAME (Dark-Governed Full-Bleed Band) -->
+      <section id="contacto" class="bg-dark-surface text-dark-on-surface py-section-mobile lg:py-section-desktop border-t border-dark-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <!-- Left: Direct Channels -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-lg" data-reveal="up">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-dark-secondary" data-design-text-token="mono-sm">{{ contacto.etiqueta }}</span>
+                <h2 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface text-balance">{{ contacto.titulo }}</h2>
+                <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  {{ contacto.descripcion }}
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md">
+                {% for red in contacto.redes %}
+                <a href="{{ red.url }}" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:border-dark-secondary">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">{{ red.nombre }}</h3>
+                    <p class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">{{ red.visible }}</p>
+                  </div>
+                  <span class="material-symbols-outlined text-title-md text-dark-secondary" aria-hidden="true">arrow_outward</span>
+                </a>
+                {% endfor %}
+              </div>
+            </div>
+
+            <!-- Right: Contact Form -->
+            <div class="lg:col-span-7 bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg lg:p-gutter-xl" data-reveal="right" data-reveal-delay="120">
+              <form id="contact-form-desktop" class="flex flex-col gap-gutter-lg">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                  <!-- COMPONENT: input-field-text -->
+                  <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-sm">
+                    <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">{{ formulario.nombre_label }}</span>
+                    <input type="text" required placeholder="{{ formulario.nombre_placeholder }}" class="w-full px-gutter-md py-3 rounded bg-dark-surface border border-dark-outline-variant text-dark-on-surface placeholder-dark-on-surface-variant font-body text-body-md focus:outline-none focus:border-dark-secondary focus:ring-1 focus:ring-dark-secondary">
+                  </label>
+
+                  <!-- COMPONENT: input-field-icon -->
+                  <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-sm">
+                    <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">{{ formulario.correo_label }}</span>
+                    <div class="relative flex items-center">
+                      <span class="material-symbols-outlined text-title-md text-dark-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">mail</span>
+                      <input type="email" required placeholder="{{ formulario.correo_placeholder }}" inputmode="email" class="w-full pl-10 pr-gutter-md py-3 rounded bg-dark-surface border border-dark-outline-variant text-dark-on-surface placeholder-dark-on-surface-variant font-body text-body-md focus:outline-none focus:border-dark-secondary focus:ring-1 focus:ring-dark-secondary">
+                    </div>
+                  </label>
+                </div>
+
+                <label class="flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">{{ formulario.mensaje_label }}</span>
+                  <textarea rows="4" required placeholder="{{ formulario.mensaje_placeholder }}" class="w-full px-gutter-md py-3 rounded bg-dark-surface border border-dark-outline-variant text-dark-on-surface placeholder-dark-on-surface-variant font-body text-body-md focus:outline-none focus:border-dark-secondary focus:ring-1 focus:ring-dark-secondary"></textarea>
+                </label>
+
+                <div class="flex items-center justify-between gap-gutter-md">
+                  <span id="contact-status-desktop" class="font-mono text-mono-sm text-dark-secondary hidden" data-design-text-token="mono-sm">{{ formulario.aviso }}</span>
+                  <button data-component-id="button-primary-dark" data-component-type="button" data-component-variant="primary" type="submit" class="ml-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-dark-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+                    <span data-design-text-token="label-lg">{{ formulario.boton }}</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <footer class="pt-gutter-lg border-t border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">{{ contacto.footer.copyright }}</span>
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">{{ contacto.footer.dominio }}</span>
+          </footer>
+        </div>
+      </section>

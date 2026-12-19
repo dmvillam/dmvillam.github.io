@@ -1,0 +1,33 @@
+badge: Disponible para trabajo remoto
+titulo: Desarrollador Backend
+intro_html: 'Hola, soy <strong class="text-light-on-surface font-semibold">Diego Malavé</strong>. Ingeniero eléctrico y desarrollador backend especializado en PHP/Laravel, APIs REST, bases de datos MySQL y soluciones impulsadas por agentes de inteligencia artificial.'
+
+cta_primario:
+  label: Explorar proyectos
+  href: "#proyectos"
+  icono: arrow_downward
+
+cta_github:
+  label: GitHub
+  href: "https://github.com/dmvillam"
+  icono: code
+
+stack_label: STACK PRINCIPAL
+stack:
+  - label: PHP · Laravel
+    variante: vivid
+  - label: MySQL · API REST
+    variante: outline
+
+tarjeta:
+  alias: "@dmvillam · dmvillam.github.io"
+  foto: /assets/foto.png
+  foto_alt: Fotografía de Diego Malavé, Desarrollador Backend
+  spec:
+    archivo: diego_malave.json
+    estado: "status: 200 OK"
+    campos:
+      - label: Experiencia
+        valor: "+8 años de experiencia"
+      - label: Ubicación
+        valor: Venezuela (UTC-4)

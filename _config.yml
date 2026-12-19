@@ -1,0 +1,16 @@
+title: "Diego Malavé — Desarrollador Backend"
+description: "Portafolio profesional de Diego Malavé, desarrollador backend especializado en PHP/Laravel, APIs REST, MySQL y soluciones impulsadas por agentes de inteligencia artificial."
+lang: es
+url: "https://dmvillam.github.io"
+baseurl: ""
+timezone: America/Caracas
+markdown: kramdown
+
+exclude:
+  - AGENTS.md
+  - MEMORY.md
+  - AGENTS_SAMPLE.md
+  - MEMORY_SAMPLE.md
+  - opencode.json
+  - Gemfile
+  - Gemfile.lock
