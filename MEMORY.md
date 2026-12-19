@@ -8,6 +8,7 @@ Memoria del proyecto entre sesiones. Máximo ~50 líneas: resume o elimina lo qu
 - Tema Tailwind configurado inline (tokens `light-*` / `dark-*`, tipografías Space Grotesk, Geist y Geist Mono); Tailwind, fuentes e iconos por CDN.
 - Fotografía de perfil embebida como base64 en `index.html` (~950 KB); también existe `assets/foto.png`.
 - Formulario de contacto es solo visual: hace `preventDefault()` y muestra aviso "conecta tu endpoint". No envía correos.
+- Animaciones de aparición al entrar en viewport con `IntersectionObserver` + CSS (`data-reveal`, `data-reveal-delay`), una sola vez y respetando `prefers-reduced-motion`.
 - `AGENTS_SAMPLE.md` y `MEMORY_SAMPLE.md` se conservan como referencia; no forman parte del sitio.
 
 ## Decisiones (y por qué)

@@ -1,4 +1,5 @@
 <!DOCTYPE html><html lang="es" class="scroll-smooth"><head>
+  <script>document.documentElement.classList.add('js');</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Diego Malavé — Desarrollador Backend</title>
@@ -142,6 +143,30 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
     }
     [hidden] { display: none !important; }
+
+    /* Scroll reveal animations */
+    .js [data-reveal] {
+      opacity: 0;
+      transform: translate3d(var(--reveal-x, 0px), var(--reveal-y, 0px), 0);
+      transition: opacity 700ms cubic-bezier(0.2, 0, 0, 1), transform 700ms cubic-bezier(0.2, 0, 0, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
+    }
+    .js [data-reveal="right"] { --reveal-x: 32px; --reveal-y: 0px; }
+    .js [data-reveal="up"] { --reveal-x: 0px; --reveal-y: 28px; }
+    .js [data-reveal].is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      will-change: auto;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .js [data-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+        transition-delay: 0ms;
+      }
+    }
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
@@ -176,12 +201,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- Left: Bio & Stack -->
           <div class="lg:col-span-7 flex flex-col items-start gap-gutter-lg">
             <!-- COMPONENT: chip-with-icon -->
-            <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-mono-sm">
+            <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" data-reveal="right" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-mono-sm">
               <span class="material-symbols-outlined text-label-lg" aria-hidden="true">bolt</span>
               <span data-design-text-token="mono-sm">Disponible para trabajo remoto</span>
             </span>
 
-            <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md" data-reveal="up" data-reveal-delay="100">
               <!-- COMPONENT: typography-display -->
               <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">Desarrollador Backend</h1>
 
@@ -190,7 +215,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-md" data-reveal="up" data-reveal-delay="220">
               <a href="#proyectos" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
                 <span data-design-text-token="label-lg">Explorar proyectos</span>
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
@@ -203,12 +228,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
 
             <div class="flex flex-col gap-gutter-sm pt-gutter-sm">
-              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">STACK PRINCIPAL</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm" data-reveal="up" data-reveal-delay="320">STACK PRINCIPAL</span>
               <div class="flex flex-wrap items-center gap-gutter-sm">
-                <span data-component-id="chip-action-vivid" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">
+                <span data-component-id="chip-action-vivid" data-component-type="chip" data-component-variant="action" data-reveal="up" data-reveal-delay="400" class="inline-flex items-center px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">
                   <span data-design-text-token="mono-sm">PHP · Laravel</span>
                 </span>
-                <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-sm">
+                <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-reveal="up" data-reveal-delay="480" class="inline-flex items-center px-3 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-sm">
                   <span data-design-text-token="mono-sm">MySQL · API REST</span>
                 </span>
               </div>
@@ -217,7 +242,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <!-- Right: Social-Style Profile Header + Dark Technical Spec Card -->
           <div class="lg:col-span-5 flex flex-col gap-gutter-md">
-            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg" data-reveal="right" data-reveal-delay="180">
               <!-- Social Profile Header -->
               <div class="flex items-center gap-gutter-md">
                 <div class="w-20 h-20 rounded-full overflow-hidden shrink-0 border-2 border-light-primary/30 bg-light-surface-container-low">
@@ -254,7 +279,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- 2. MIS FORMACIONES (Light Surface Container Low) -->
       <section id="formaciones" class="bg-light-surface-container-low py-section-mobile lg:py-section-desktop border-y border-light-outline-variant">
         <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg" data-reveal="up">
             <div class="flex flex-col gap-gutter-sm">
               <span class="font-mono text-mono-sm text-light-tertiary" data-design-text-token="mono-sm">01 // TRAYECTORIA ACADÉMICA</span>
               <h2 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">Mis formaciones</h2>
@@ -266,7 +291,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
             <!-- Formación 1 -->
-            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-reveal="up" data-reveal-delay="100" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
               <header class="flex flex-col gap-gutter-xs">
                 <span class="font-mono text-mono-sm text-light-tertiary" data-design-text-token="mono-sm">TÍTULO UNIVERSITARIO</span>
                 <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Ingeniería Eléctrica mención Electrónica, Computación y Control</h3>
@@ -280,7 +305,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </article>
 
             <!-- Formación 2 -->
-            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-reveal="up" data-reveal-delay="280" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
               <header class="flex flex-col gap-gutter-xs">
                 <span class="font-mono text-mono-sm text-light-tertiary" data-design-text-token="mono-sm">ESPECIALIZACIÓN TÉCNICA</span>
                 <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Cursos múltiples de Desarrollo Web e Inteligencia Artificial</h3>
@@ -299,7 +324,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- 3. MIS PROYECTOS (Light Grid + Dark Featured Card) -->
       <section id="proyectos" class="bg-light-surface py-section-mobile lg:py-section-desktop">
         <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg" data-reveal="up">
             <div class="flex flex-col gap-gutter-sm">
               <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">02 // SISTEMAS Y APIS</span>
               <h2 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">Mis proyectos</h2>
@@ -310,7 +335,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <!-- Featured Project (Dark-governed showcase block) -->
-          <article data-component-id="card-action-dark" data-component-type="card" data-component-variant="action" class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg lg:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <article data-component-id="card-action-dark" data-component-type="card" data-component-variant="action" data-reveal="up" data-reveal-delay="80" class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg lg:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
             <div class="lg:col-span-7 flex flex-col gap-gutter-md">
               <header class="flex flex-col gap-gutter-xs">
                 <span class="font-mono text-mono-sm text-dark-secondary" data-design-text-token="mono-sm">PROYECTO DESTACADO · DESARROLLO ASISTIDO POR IA</span>
@@ -360,7 +385,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- Secondary Projects Grid (Light Surface, 3 columns matching 3 items) -->
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
             <!-- Proyecto 2 -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-reveal="up" data-reveal-delay="0" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg">
               <div class="flex flex-col gap-gutter-md">
                 <header class="flex flex-col gap-gutter-xs">
                   <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">INDUSTRIA · GMAO</span>
@@ -386,7 +411,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </article>
 
             <!-- Proyecto 3 -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-reveal="up" data-reveal-delay="150" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg">
               <div class="flex flex-col gap-gutter-md">
                 <header class="flex flex-col gap-gutter-xs">
                   <span class="font-mono text-mono-sm text-light-tertiary" data-design-text-token="mono-sm">ERP · OPERACIONES</span>
@@ -412,7 +437,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </article>
 
             <!-- Proyecto 4 -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-reveal="up" data-reveal-delay="300" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg">
               <div class="flex flex-col gap-gutter-md">
                 <header class="flex flex-col gap-gutter-xs">
                   <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">DATOS · RENDIMIENTO SQL</span>
@@ -517,6 +542,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     </main>
   </div>
+
+  <script>
+    (function () {
+      var revealItems = document.querySelectorAll('[data-reveal]');
+      if (!revealItems.length) return;
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        revealItems.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var el = entry.target;
+          var delay = parseInt(el.getAttribute('data-reveal-delay') || '0', 10);
+          el.style.setProperty('--reveal-delay', delay + 'ms');
+          el.classList.add('is-visible');
+          observer.unobserve(el);
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+      revealItems.forEach(function (el) { observer.observe(el); });
+    })();
+  </script>
 
   <script>
     document.getElementById('contact-form-desktop')?.addEventListener('submit', function (e) {
