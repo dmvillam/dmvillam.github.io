@@ -4,7 +4,7 @@ descripcion: Sistemas de gestión empresarial, plataformas industriales y herram
 
 destacado:
   etiqueta: PROYECTO DESTACADO · DESARROLLO ASISTIDO POR IA
-  titulo: Sistema de Gestión de Datos Empresariales con IA
+  titulo: Sistema de Gestión de Datos Empresariales
   rol: "Rol: Arquitecto y Desarrollador (Flujo asistido por agentes de IA)"
   descripcion: Sistema integral para la gestión de datos de empresas, desarrollado con agentes de inteligencia artificial para automatizar procesos, consultas y toma de decisiones.
   stack:
@@ -13,7 +13,7 @@ destacado:
     - React / Next.js
   enlace:
     label: Ver en GitHub
-    href: "https://github.com/dmvillam"
+    href: "https://github.com/dmvillam/myproject"
   arquitectura:
     etiqueta: ARQUITECTURA
     metodologia: Spec-Driven / AI-Assisted
