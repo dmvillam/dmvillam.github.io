@@ -9,6 +9,7 @@ Memoria del proyecto entre sesiones. Máximo ~50 líneas: resume o elimina lo qu
 - Estilos y JS separados en `assets/css/main.css` y `assets/js/main.js`; foto en `assets/foto.png` (antes base64 embebido).
 - Animaciones reveal con `IntersectionObserver` + CSS (`data-reveal`, `data-reveal-delay`), una sola vez y respetando `prefers-reduced-motion`. Contacto: izquierda desde abajo, derecha desde la derecha.
 - Formulario de contacto funcional con Web3Forms (plan gratuito, 250 envíos/mes): POST JSON a `https://api.web3forms.com/submit` con access key y textos en `_data/contacto.yml`, honeypot `botcheck`, estados enviando/éxito/error y `reset()`. La clave es pública por diseño y va en el repo para que el build de GitHub Pages la incluya.
+- Los enlaces ancla internos (`#seccion`) hacen scroll suave por JS con `preventDefault()` y no modifican la URL.
 - `opencode.json` (con API key) y docs internos están en `exclude` de `_config.yml`.
 
 ## Decisiones (y por qué)

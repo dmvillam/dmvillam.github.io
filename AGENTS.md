@@ -55,6 +55,7 @@ Secciones y anclas: `#quien-soy`, `#formaciones`, `#proyectos`, `#contacto`.
 
 Comportamiento JS (`assets/js/main.js`):
 - Reveal al entrar en viewport: observa `[data-reveal]` (`right` o `up`), aplica `data-reveal-delay` en ms como `--reveal-delay`, añade `.is-visible` una sola vez y respeta `prefers-reduced-motion`. Los retardos escalonados se calculan en Liquid con `forloop.index0` (chips del stack, formaciones y proyectos).
+- Anclas internas (`a[href^="#"]`): un listener global hace `preventDefault()` y desplaza con `scrollIntoView` (suave salvo `prefers-reduced-motion`), sin añadir el `#seccion` a la URL. Ignora clics con modificadores, `target` externo, `download` o destinos inexistentes.
 - Formulario `#contact-form-desktop`: envía a Web3Forms (API JSON `https://api.web3forms.com/submit`). La access key y los textos de estado viven en `_data/contacto.yml`; la clave es pública por diseño (Web3Forms la expone en el HTML). Incluye honeypot `botcheck`; el JS desactiva el botón durante el envío, muestra éxito/error y hace `reset()`. Sin JS, el `action`/`method` del form hace POST nativo a Web3Forms.
 
 Las utilidades de Tailwind usan tokens personalizados (`light-*` / `dark-*`, radios, espaciados `gutter-*`, `section-*`, `page-margin`, escalas tipográficas) definidos en `_includes/tailwind-config.html`. Los elementos llevan atributos `data-component-id`, `data-component-type`, `data-component-variant` y `data-design-text-token` que documentan el sistema de diseño; consérvalos al editar.
