@@ -11,6 +11,9 @@ redes:
     url: "https://www.linkedin.com/in/diego-malav%C3%A9-1b409b130/"
 
 formulario:
+  web3forms_access_key: "1e9db972-fc57-4ed8-b923-119e6477521d"
+  asunto: "Nuevo mensaje desde dmvillam.github.io"
+  remitente: "Portafolio dmvillam.github.io"
   nombre_label: Nombre
   nombre_placeholder: Tu nombre o empresa
   correo_label: Correo electrónico
@@ -18,7 +21,9 @@ formulario:
   mensaje_label: Mensaje
   mensaje_placeholder: Cuéntame brevemente sobre el proyecto, el puesto o el reto técnico...
   boton: Enviar mensaje
-  aviso: Mensaje listo para enviar (conecta tu endpoint).
+  enviando: "Enviando mensaje…"
+  exito: "¡Mensaje enviado! Te responderé pronto."
+  error: "No se pudo enviar. Inténtalo de nuevo."
 
 footer:
   copyright: © 2026 Diego Malavé · Desarrollador Backend
